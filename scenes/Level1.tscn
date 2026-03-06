@@ -1,10 +1,82 @@
-[gd_scene load_steps=2 format=3 uid="uid://yqmk0vpvnyxr"]
+[gd_scene format=4 uid="uid://yqmk0vpvnyxr"]
 
 [ext_resource type="PackedScene" uid="uid://bc2fujtl13g10" path="res://scenes/Player.tscn" id="1"]
+[ext_resource type="Texture2D" uid="uid://cluh2ekc38ktx" path="res://assets/kenney_platformerpack/Spritesheets/spritesheet_gr_dirt.png" id="2_bwv4p"]
+[ext_resource type="Texture2D" uid="uid://bfpt4n245ef1h" path="res://assets/kenney_platformerpack/PNG/Items/star.png" id="3_dw26h"]
+[ext_resource type="PackedScene" uid="uid://brd8yotywcgbb" path="res://scenes/AreaTrigger.tscn" id="4_lrl65"]
+[ext_resource type="Script" uid="uid://bm4rfm2jkrx0n" path="res://scenes/Spawner.gd" id="5_lrl65"]
+[ext_resource type="PackedScene" uid="uid://b118pvmscylk6" path="res://scenes/FallingFish.tscn" id="6_76388"]
 
-[node name="Level1" type="Node2D"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_odhdn"]
+texture = ExtResource("2_bwv4p")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, 15.003998, 55.659996, -35.332, 42.107994, -64, -1.4520035)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 6.292, 33.395996, 42.107994, -15.972, 55.659996, -64, 64, -64, -1.4520035)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 6.292, 64, 64, -1.4520035, 22.747993, -64, -20.812004, -64, -1.4520035)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, -19.844002, 64, -20.812004, 64, -20.812004, -64, 64, -64, 64)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, 64, -20.812004, 64, 64, -64, 64, -64, 64)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, 64, -20.812004, 64, 64, -64, 64, -64, 64)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 10.163994, 64, 6.292, 64, 9.196007, -64, 8.228004, -64, -32.428)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 10.163994, 64, 6.292, 64, 9.196007, -64, 8.228004, -64, -32.428)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 10.163994, 64, 6.292, 64, 9.196007, -64, 8.228004, -64, -32.428)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 10.163994, 64, 6.292, 64, 9.196007, -64, 8.228004, -64, -32.428)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, -1.4520035, -1.4520035, 64, 64, -1.4520035, -0.48400116, 64, 64, -64, 64, -64, 64)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(3.3880005, -3.3880005, 64, -64, 64, 64, 64, 6.292, 64, 64, -64, 64, -64, 64)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, 64, -20.812004, 64, 64, -64, 64, -64, 64)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, 64, -20.812004, 64, 64, -64, 64, -64, 64)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, 64, -20.812004, 64, 64, -64, 64, -64, 64)
 
-[node name="Player" parent="." instance=ExtResource("1")]
-position = Vector2(445, 209)
+[sub_resource type="TileSet" id="TileSet_dw26h"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_odhdn")
+
+[node name="Level1" type="Node2D" unique_id=845171037]
+
+[node name="Player" parent="." unique_id=1079092283 instance=ExtResource("1")]
+position = Vector2(49, 72)
 collision_layer = 3
 collision_mask = 3
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1900911197]
+tile_map_data = PackedByteArray("AAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAEAAEAAAADAAIAAAAEAAEAAAAEAAMAAAAEAAAAAAAHAAMAAAAFAAEAAAAIAAIAAAAFAAEAAAAIAAMAAAABAAAAAAAJAAMAAAABAAAAAAAJAAIAAAAAAAAAAAADAAMAAAABAAAAAAACAAMAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAABAAAAAAAAAAIAAAABAAAAAAABAAIAAAABAAAAAAACAAIAAAABAAAAAAA=")
+tile_set = SubResource("TileSet_dw26h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=102962819]
+position = Vector2(1220, 209)
+texture = ExtResource("3_dw26h")
+
+[node name="Area2D" parent="Sprite2D" unique_id=729331446 instance=ExtResource("4_lrl65")]
+sceneName = "Level2"
+
+[node name="Area2D" parent="." unique_id=1377390457 instance=ExtResource("4_lrl65")]
+position = Vector2(688, 552)
+scale = Vector2(107.66478, 3.161946)
+sceneName = "LoseScreen"
+
+[node name="Spawner" type="Node2D" parent="." unique_id=1016223449]
+position = Vector2(805, 50)
+scale = Vector2(-135.47333, -82.39302)
+script = ExtResource("5_lrl65")
+obstacle = ExtResource("6_76388")

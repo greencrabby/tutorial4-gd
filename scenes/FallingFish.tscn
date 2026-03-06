@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b118pvmscylk6"]
+
+[ext_resource type="Script" uid="uid://ddnff7dgl3xi4" path="res://scenes/FallingFish.gd" id="1_o72ex"]
+[ext_resource type="Texture2D" uid="uid://bivk5n8i3vnqc" path="res://assets/kenney_platformerpack/PNG/Enemies/fishBlue.png" id="2_gccpt"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_63e2e"]
+radius = 45.0
+height = 110.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o72ex"]
+radius = 44.0
+height = 106.0
+
+[node name="FallingFish" type="RigidBody2D" unique_id=415414595]
+script = ExtResource("1_o72ex")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1239537851]
+texture = ExtResource("2_gccpt")
+flip_v = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1049351972]
+shape = SubResource("CapsuleShape2D_63e2e")
+
+[node name="FallArea" type="Area2D" parent="." unique_id=880001673]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallArea" unique_id=471533795]
+position = Vector2(0, -1)
+shape = SubResource("CapsuleShape2D_o72ex")
+
+[connection signal="body_entered" from="FallArea" to="." method="_on_FallArea_body_entered"]

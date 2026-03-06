@@ -1,0 +1,8 @@
+# Tutorial 4
+## Implementasi Level 2
+### Spawner Level 2
+Pada level 2, saya menambahkan tipe enemy baru berupa musuh yang bergerak secara horizontal dari kanan ke kiri layar. Enemy ini bergerak dengan cara mengurangi posisi x setiap frame menggunakan kecepatan tertentu sehingga terlihat seperti terbang melintasi level. Untuk mendeteksi tabrakan dengan player, enemy ini menggunakan `Area2D` dengan `CollisionShape2D`. Ketika player menyentuh enemy tersebut, sistem akan langsung memindahkan scene ke LoseScreen.
+
+Untuk membuat enemy muncul secara dinamis, saya menggunakan sistem spawner yang melakukan instansiasi scene enemy secara berkala. Pada awalnya enemy hanya muncul pada satu ketinggian tertentu, namun kemudian saya memodifikasi sistem tersebut agar posisi spawn bervariasi pada sumbu Y. Dengan variasi posisi Y, enemy yang bergerak dari kanan ke kiri dapat muncul pada beberapa jalur ketinggian yang berbeda. Hal ini membuat gameplay menjadi lebih dinamis dan meningkatkan tingkat kesulitan karena player tidak dapat memprediksi posisi enemy secara pasti.
+### Desain Level 2
+Desain level 2 dibuat dengan mempertimbangkan pergerakan enemy yang datang dari arah kanan ke kiri. Platform dan ketinggian terrain dibuat bervariasi agar player harus melompat dan berpindah posisi untuk menghindari enemy yang terbang. Beberapa platform juga ditempatkan pada ketinggian yang berbeda sehingga player tidak selalu berada pada satu jalur horizontal yang sama. Dengan variasi ini, player harus lebih memperhatikan posisi enemy yang datang dan menyesuaikan jalur pergerakan untuk menghindarinya.

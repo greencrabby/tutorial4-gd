@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d3srp0xseg6mv"]
+
+[ext_resource type="Texture2D" uid="uid://ddpq2vk3qll5b" path="res://assets/kenney_platformerpack/PNG/Enemies/fly.png" id="1_1qofx"]
+[ext_resource type="Script" uid="uid://d2d8c6552b1f5" path="res://scenes/FlyingFly.gd" id="1_hwmkr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hwmkr"]
+
+[node name="RigidBody2D" type="RigidBody2D" unique_id=71469286]
+script = ExtResource("1_hwmkr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1146315899]
+texture = ExtResource("1_1qofx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1690005862]
+position = Vector2(-6, 16)
+scale = Vector2(3.4533334, 3.6)
+shape = SubResource("CircleShape2D_hwmkr")
+
+[node name="FallArea" type="Area2D" parent="." unique_id=959952055]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallArea" unique_id=1886391481]
+position = Vector2(-6, 16)
+scale = Vector2(3.4533334, 3.6)
+shape = SubResource("CircleShape2D_hwmkr")
+
+[connection signal="body_entered" from="FallArea" to="." method="_on_FallArea_body_entered"]
