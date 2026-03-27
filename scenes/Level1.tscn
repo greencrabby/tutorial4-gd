@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://brd8yotywcgbb" path="res://scenes/AreaTrigger.tscn" id="4_lrl65"]
 [ext_resource type="Script" uid="uid://bm4rfm2jkrx0n" path="res://scenes/Spawner.gd" id="5_lrl65"]
 [ext_resource type="PackedScene" uid="uid://b118pvmscylk6" path="res://scenes/FallingFish.tscn" id="6_76388"]
+[ext_resource type="PackedScene" uid="uid://dut4xpdq0show" path="res://scenes/LifeCounter.tscn" id="7_svatc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_odhdn"]
 texture = ExtResource("2_bwv4p")
@@ -73,10 +74,15 @@ sceneName = "Level2"
 [node name="Area2D" parent="." unique_id=1377390457 instance=ExtResource("4_lrl65")]
 position = Vector2(688, 552)
 scale = Vector2(107.66478, 3.161946)
-sceneName = "LoseScreen"
+sceneName = "Level1"
 
 [node name="Spawner" type="Node2D" parent="." unique_id=1016223449]
 position = Vector2(805, 50)
 scale = Vector2(-135.47333, -82.39302)
 script = ExtResource("5_lrl65")
 obstacle = ExtResource("6_76388")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=689930946]
+
+[node name="MarginContainer" parent="CanvasLayer" unique_id=1833607713 instance=ExtResource("7_svatc")]
+offset_top = -15.0

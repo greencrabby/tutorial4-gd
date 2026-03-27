@@ -13,6 +13,7 @@ height = 106.0
 
 [node name="FallingFish" type="RigidBody2D" unique_id=415414595]
 script = ExtResource("1_o72ex")
+sceneName = "Level1"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1239537851]
 texture = ExtResource("2_gccpt")

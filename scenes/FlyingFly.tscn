@@ -7,6 +7,7 @@
 
 [node name="RigidBody2D" type="RigidBody2D" unique_id=71469286]
 script = ExtResource("1_hwmkr")
+sceneName = "Level2"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1146315899]
 texture = ExtResource("1_1qofx")

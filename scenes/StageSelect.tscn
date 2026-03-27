@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://7qn8xcll1rxf"]
+
+[ext_resource type="Script" uid="uid://laavwgbr3xpm" path="res://scenes/LinkButton2.gd" id="1_eeirb"]
+[ext_resource type="Texture2D" uid="uid://dungk41wbe0xv" path="res://assets/kenney_platformerpack/PNG/Tiles/snow.png" id="1_k456m"]
+[ext_resource type="Texture2D" uid="uid://1ov08a1hyv04" path="res://assets/kenney_platformerpack/PNG/Tiles/grass.png" id="2_eeirb"]
+
+[node name="MarginContainer" type="MarginContainer" unique_id=1009722337]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1023302861]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1533625386]
+layout_mode = 2
+theme_override_constants/separation = 120
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1076060132]
+layout_mode = 2
+alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1964830285]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Stage 1"
+script = ExtResource("1_eeirb")
+scene_to_load = "Level1"
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer" unique_id=120020728]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer/CenterContainer" unique_id=179032262]
+layout_mode = 2
+texture = ExtResource("1_k456m")
+stretch_mode = 3
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=2038544056]
+layout_mode = 2
+alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1323482451]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Stage 2"
+script = ExtResource("1_eeirb")
+scene_to_load = "Level2"
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=253282036]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HBoxContainer/VBoxContainer2/CenterContainer" unique_id=1719002028]
+layout_mode = 2
+texture = ExtResource("2_eeirb")
+stretch_mode = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=849967088]
+layout_mode = 2
+alignment = 1
+
+[node name="LinkButton" type="LinkButton" parent="VBoxContainer/HBoxContainer2" unique_id=878793789]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Return"
+script = ExtResource("1_eeirb")
+scene_to_load = "MainMenu"
+
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer/LinkButton" to="VBoxContainer/HBoxContainer/VBoxContainer/LinkButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/VBoxContainer2/LinkButton" to="VBoxContainer/HBoxContainer/VBoxContainer2/LinkButton" method="_on_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer2/LinkButton" to="VBoxContainer/HBoxContainer2/LinkButton" method="_on_pressed"]

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://brd8yotywcgbb" path="res://scenes/AreaTrigger.tscn" id="4_qe5b6"]
 [ext_resource type="Script" uid="uid://cy55qwoowvxtn" path="res://scenes/Spawner2.gd" id="5_qe5b6"]
 [ext_resource type="PackedScene" uid="uid://d3srp0xseg6mv" path="res://scenes/FlyingFly.tscn" id="6_4p0dt"]
+[ext_resource type="PackedScene" uid="uid://dut4xpdq0show" path="res://scenes/LifeCounter.tscn" id="7_qwp14"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sp0w3"]
 texture = ExtResource("2_l6gr7")
@@ -71,9 +72,13 @@ sceneName = "WinScreen"
 [node name="Area2D" parent="." unique_id=1424889633 instance=ExtResource("4_qe5b6")]
 position = Vector2(1037, 935)
 scale = Vector2(164.77904, 1)
-sceneName = "LoseScreen"
+sceneName = "Level2"
 
 [node name="Spawner2" type="Node2D" parent="." unique_id=669357986]
 position = Vector2(2160, 387)
 script = ExtResource("5_qe5b6")
 obstacle = ExtResource("6_4p0dt")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=244375979]
+
+[node name="MarginContainer" parent="CanvasLayer" unique_id=1833607713 instance=ExtResource("7_qwp14")]
